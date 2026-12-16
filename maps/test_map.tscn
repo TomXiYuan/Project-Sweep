@@ -1,21 +1,15 @@
 [gd_scene format=3 uid="uid://b115upegiau0g"]
 
-[sub_resource type="Environment" id="Environment_ngg0u"]
-background_mode = 1
-
-[node name="TestWorld" type="Node3D" unique_id=1131242211]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1297637866]
-environment = SubResource("Environment_ngg0u")
+[node name="TestMap" type="Node3D" unique_id=1131242211]
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=763059744]
 use_collision = true
 size = Vector3(40, 0.2, 40)
 
 [node name="Wall" type="CSGBox3D" parent="." unique_id=1376257392]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22661638, 2.5942318, 3.9060826)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0701184, 2.9203053, 3.9060826)
 use_collision = true
-size = Vector3(10.990601, 5.019965, 1.2002563)
+size = Vector3(10.990601, 5.6721125, 1.2002563)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2020633386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9176514, -5.8333507)
@@ -28,3 +22,11 @@ rings = 36
 [node name="Torus" type="CSGTorus3D" parent="." unique_id=1637918769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5934749, 1.3474407, -2.9379797)
 ring_sides = 36
+
+[node name="Box" type="CSGBox3D" parent="." unique_id=1787344837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9850173, 0.60209155, -9.642272)
+
+[node name="Slope" type="CSGBox3D" parent="." unique_id=1223060482]
+transform = Transform3D(0.99983174, -0.011857761, -0.013994066, 0, 0.76293904, -0.64647037, 0.018342312, 0.6463616, 0.76281065, -6.003264, 0.067300335, -9.620445)
+use_collision = true
+size = Vector3(2.782837, 2.921875, 3.4559937)
