@@ -317,8 +317,7 @@ float detect_edges(
         max(length(nc - n2), length(nc - n3))
     );
 
-    float edge_normal =
-        max(roberts_normal, center_normal);
+    float edge_normal = roberts_normal;
 
     edge_normal =
         edge_normal > normal_threshold ? 1.0 : 0.0;
@@ -333,6 +332,10 @@ void vertex() {
 
 
 void fragment() {
+	if (pulse_count <= 0) {
+        discard;
+    }
+	
     vec3 scene_color =
         texture(screen_texture, SCREEN_UV).rgb;
 

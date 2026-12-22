@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dk3p4n5q2s55k"]
+
+[ext_resource type="Script" uid="uid://g7fugxr5f24n" path="res://systems/debug/debug_hud.gd" id="1_qqqhd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cdfgj"]
+font_size = 32
+
+[node name="DebugHUD" type="CanvasLayer" unique_id=1073964232]
+layer = 100
+script = ExtResource("1_qqqhd")
+
+[node name="DebugLabel" type="Label" parent="." unique_id=958156532]
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_cdfgj")

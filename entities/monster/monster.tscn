@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cobt6eht6pni5"]
+
+[ext_resource type="Script" uid="uid://de5mpajodhc0n" path="res://entities/monster/monster.gd" id="1_4k2ca"]
+[ext_resource type="Script" uid="uid://b6wrgv5jj3eg4" path="res://systems/state/state_machine.gd" id="2_hoq8h"]
+[ext_resource type="AudioStream" uid="uid://c7geo074ryg8f" path="res://Footstep2.wav" id="2_xlk6p"]
+[ext_resource type="Script" uid="uid://4ul0rw06g8u0" path="res://entities/monster/states/idle.gd" id="3_8exkf"]
+[ext_resource type="Script" uid="uid://d1jfpnefe37mr" path="res://entities/monster/states/wander.gd" id="4_nw3d4"]
+[ext_resource type="Script" uid="uid://b6jdffhhapaqt" path="res://entities/monster/states/investigate.gd" id="5_8exkf"]
+[ext_resource type="Script" uid="uid://dh3mgcq11jmm5" path="res://entities/monster/states/search.gd" id="6_nw3d4"]
+[ext_resource type="Script" uid="uid://b4ekcf3upim43" path="res://entities/monster/states/stalk.gd" id="7_40dka"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ngg0u"]
+radius = 0.45
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ngg0u"]
+
+[node name="Monster" type="CharacterBody3D" unique_id=137686226]
+safe_margin = 0.04
+script = ExtResource("1_4k2ca")
+move_speed = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=987760344]
+shape = SubResource("CapsuleShape3D_ngg0u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=302184791]
+mesh = SubResource("CapsuleMesh_ngg0u")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1218163209]
+path_desired_distance = 0.2
+target_desired_distance = 0.3
+path_height_offset = -0.8
+avoidance_enabled = true
+debug_path_custom_color = Color(1, 0, 0, 1)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1535222219]
+stream = ExtResource("2_xlk6p")
+volume_db = -8.0
+unit_size = 4.0
+max_distance = 20.0
+
+[node name="StateMachine" type="Node" parent="." unique_id=1454446776]
+script = ExtResource("2_hoq8h")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1731966817]
+script = ExtResource("3_8exkf")
+
+[node name="Wander" type="Node" parent="StateMachine" unique_id=1673744569]
+script = ExtResource("4_nw3d4")
+
+[node name="Investigate" type="Node" parent="StateMachine" unique_id=728818414]
+script = ExtResource("5_8exkf")
+
+[node name="Search" type="Node" parent="StateMachine" unique_id=1032979058]
+script = ExtResource("6_nw3d4")
+
+[node name="Stalk" type="Node" parent="StateMachine" unique_id=862475542]
+script = ExtResource("7_40dka")

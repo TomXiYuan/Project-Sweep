@@ -15,11 +15,11 @@ extends CharacterBody3D
 ## Look around rotation speed.
 @export var look_speed : float = 0.002
 ## Normal speed.
-@export var base_speed : float = 7.0
+@export var base_speed : float = 3.0
 ## Speed of jump.
 @export var jump_velocity : float = 4.5
 ## How fast do we run?
-@export var sprint_speed : float = 10.0
+@export var sprint_speed : float = 7.0
 ## How fast do we freefly?
 @export var freefly_speed : float = 25.0
 
@@ -47,6 +47,18 @@ var freeflying : bool = false
 ## IMPORTANT REFERENCES
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $CollisionShape3D
+
+@export var bob_vertical: float = 0.2
+@export var bob_horizontal: float = 0.125
+@export var bob_smoothing: float = 12.0
+
+@export var step_distance: float = 0.8
+
+@onready var head_rest_position: Vector3 = head.position
+@onready var footstep_audio: AudioStreamPlayer3D = $AudioStreamPlayer3D
+
+var bob_phase: float = 0.0
+var distance_since_step: float = 0.0
 
 func _ready() -> void:
 	check_input_mappings()
@@ -113,6 +125,7 @@ func _physics_process(delta: float) -> void:
 	
 	# Use velocity to actually move
 	move_and_slide()
+	update_walking_effects(delta)
 
 
 ## Rotate us to look around.
@@ -172,3 +185,33 @@ func check_input_mappings():
 	if can_freefly and not InputMap.has_action(input_freefly):
 		push_error("Freefly disabled. No InputAction found for input_freefly: " + input_freefly)
 		can_freefly = false
+	
+func update_walking_effects(delta: float) -> void:
+	var horizontal_velocity := get_real_velocity()
+	horizontal_velocity.y = 0.0
+
+	var speed := horizontal_velocity.length()
+	var target_offset := Vector3.ZERO
+
+	if is_on_floor() and speed > 0.1:
+		var distance := speed * delta
+
+		bob_phase += distance / step_distance * PI
+		bob_phase = fposmod(bob_phase, TAU)
+
+		target_offset.x = sin(bob_phase) * bob_horizontal
+		target_offset.y = -cos(bob_phase * 2.0) * bob_vertical
+
+		distance_since_step += distance
+
+		if distance_since_step >= step_distance:
+			distance_since_step -= step_distance
+			play_footstep()
+
+	head.position = head.position.lerp(
+		head_rest_position + target_offset,
+		1.0 - exp(-bob_smoothing * delta)
+	)
+
+func play_footstep() -> void:
+	footstep_audio.play()

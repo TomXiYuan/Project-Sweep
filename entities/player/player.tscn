@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b7kx0dicbewkv"]
 
 [ext_resource type="Script" uid="uid://bhfh206ihacnw" path="res://entities/player/player.gd" id="1_symyc"]
+[ext_resource type="AudioStream" uid="uid://c7geo074ryg8f" path="res://Footstep2.wav" id="2_bls4j"]
 [ext_resource type="PackedScene" uid="uid://2rew0eklypl4" path="res://entities/pulser/pulser.tscn" id="2_sglur"]
 [ext_resource type="Shader" uid="uid://cwfue306uw8pr" path="res://systems/pulse/pulse_visual.gdshader" id="3_sglur"]
 
@@ -11,13 +12,15 @@ radius = 0.45
 render_priority = 0
 shader = ExtResource("3_sglur")
 shader_parameter/pulse_brightness = 2.0
+shader_parameter/horizontal_softness = 0.08
+shader_parameter/vertical_softness = 0.08
 shader_parameter/enable_edges = true
-shader_parameter/edge_lead_distance = 0.999999977648
-shader_parameter/depth_threshold = 2.49999994412
-shader_parameter/normal_threshold = 0.0999999977648
+shader_parameter/edge_lead_distance = 0.499999988824
+shader_parameter/depth_threshold = 1.5
+shader_parameter/normal_threshold = 0.999999977648
 shader_parameter/depth_normal_threshold = 0.5
 shader_parameter/depth_normal_threshold_scale = 20.0
-shader_parameter/occlusion_threshold = 0.0999999977648
+shader_parameter/occlusion_threshold = 0.12
 
 [sub_resource type="QuadMesh" id="QuadMesh_ngg0u"]
 material = SubResource("ShaderMaterial_bls4j")
@@ -27,11 +30,16 @@ size = Vector2(2, 2)
 [node name="Player" type="CharacterBody3D" unique_id=304805227]
 script = ExtResource("1_symyc")
 can_sprint = true
-base_speed = 4.0
-sprint_speed = 7.0
+base_speed = 2.0
+sprint_speed = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1487959318]
 shape = SubResource("CapsuleShape3D_ngg0u")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2140652636]
+stream = ExtResource("2_bls4j")
+max_db = -4.0
+max_polyphony = 8
 
 [node name="Head" type="Node3D" parent="." unique_id=153601195]
 

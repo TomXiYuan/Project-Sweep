@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4ih4bptn56y5" path="res://entities/pulser/pulser.gd" id="1_nwef0"]
 [ext_resource type="Shader" uid="uid://cdiur3was50nq" path="res://systems/viewmodel.gdshader" id="2_nwef0"]
+[ext_resource type="AudioStream" uid="uid://wcesajlh3hn0" path="res://Pulse.wav" id="3_dpjnv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nwef0"]
 render_priority = 2
@@ -16,3 +17,9 @@ script = ExtResource("1_nwef0")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2133926732]
 material_override = SubResource("ShaderMaterial_nwef0")
 mesh = SubResource("BoxMesh_ngg0u")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=512874506]
+stream = ExtResource("3_dpjnv")
+volume_db = 8.0
+pitch_scale = 0.8
+max_polyphony = 8

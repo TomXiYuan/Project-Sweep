@@ -12,7 +12,7 @@ size = Vector3(1, 0.01, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ngg0u"]
 size = Vector3(1, 0.01, 1)
 
-[node name="MeshLibrary" type="Node3D" unique_id=591477081]
+[node name="MeshLibraryMap01" type="Node3D" unique_id=591477081]
 
 [node name="Wall" type="MeshInstance3D" parent="." unique_id=1927666233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
